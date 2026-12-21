@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film Your Life – Landing page</title>
+<meta name="claude:search" content="Landing page giới thiệu dịch vụ Film Your Life: biến câu chuyện cuộc đời và ký ức gia đình thành phim ngắn điện ảnh 3–5 phút. Có lời mở đầu, giới thiệu đội ngũ và đơn vị sản xuất, quy trình, ba gói dịch vụ, phim mẫu sắp ra mắt và nút liên hệ. Nền nâu đen, chữ kem, điểm nhấn vàng ấm. Còn gọi là trang giới thiệu dịch vụ phim kỷ niệm gia đình.">
+<meta name="description" content="Dịch vụ biến câu chuyện cuộc đời và ký ức gia đình thành những thước phim ngắn điện ảnh dài 3–5 phút.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1713; --ink2:#2A221B; --cream:#F4ECE0; --paper:#EADFCE;
+  --gold:#E0A83E; --amber:#8F530F; --mute-d:#C2B6A6; --mute-l:#5C5147;
+  --line-l:#CDBFA9; --line-d:#4A3F34;
+  --serif:'EB Garamond',Georgia,serif; --sans:'Be Vietnam Pro',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--ink);background:var(--cream)}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(44px,7vw,88px);font-weight:600}
+h2{font-size:clamp(34px,4.5vw,56px)}
+h3{font-size:28px}
+p{margin:0}
+.eyebrow{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;color:var(--amber)}
+.dark{background:var(--ink);color:var(--cream)}
+.dark .eyebrow{color:var(--gold)}
+.dark .mute{color:var(--mute-d)}
+.mute{color:var(--mute-l)}
+.paper{background:var(--paper)}
+.lead{font-size:20px;max-width:680px;margin-top:20px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(28,23,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-d)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--cream);text-decoration:none}
+.nav a.link{color:var(--mute-d);text-decoration:none;font-size:15px;margin-left:24px}
+.nav a.link:hover{color:var(--cream)}
+@media(max-width:860px){.nav .link{display:none}}
+
+/* buttons */
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--gold);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{color:var(--gold);background:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+
+/* hero */
+.hero{padding:140px 0 120px;background:radial-gradient(1200px 500px at 70% 0%,#3a2d21 0%,var(--ink) 60%)}
+.hero h1{max-width:900px}
+.hero .sub{font-size:22px;max-width:640px;margin-top:28px}
+.rule{width:96px;height:3px;background:var(--gold);margin:32px 0}
+
+/* story (lời mở đầu) */
+.story{padding:96px 0}
+.story .prose{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.story .prose p{font-family:var(--serif);font-size:clamp(22px,2.6vw,29px);line-height:1.5}
+.story .prose p.accent{font-style:italic;color:var(--gold)}
+.story.light .prose p.accent{color:var(--amber)}
+.story .eyebrow{max-width:760px;margin:0 auto 28px}
+
+/* manifesto */
+.quote{font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);line-height:1.25;max-width:900px}
+
+/* cards */
+.grid{display:grid;gap:24px;margin-top:48px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--cream);border:2px solid var(--line-l);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.paper .card{background:var(--cream)}
+.dark .card{background:var(--ink2);border-color:var(--line-d)}
+.card p{font-size:17px}
+.num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--amber);line-height:1}
+.dark .num{color:var(--gold)}
+.card.hl{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.card.hl .num,.card.hl .price{color:var(--ink)}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.price{font-family:var(--serif);font-size:56px;font-weight:600;line-height:1}
+.price small{font-family:var(--sans);font-size:16px;font-weight:400}
+.tag{display:inline-block;align-self:flex-start;font-size:13px;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:2px 12px}
+.note{margin-top:24px;font-size:16px}
+
+/* team */
+.person{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:56px;align-items:center;margin-top:64px}
+.person.flip{grid-template-columns:1fr minmax(220px,380px)}
+.person.flip .photo{order:2}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;background:var(--paper)}
+.person h3{font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin-bottom:20px}
+.person .bio{display:flex;flex-direction:column;gap:16px}
+.person .role{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+@media(max-width:760px){.person,.person.flip{grid-template-columns:1fr;gap:28px;margin-top:48px}.person.flip .photo{order:0}.photo{max-width:420px}}
+.mad{display:grid;grid-template-columns:minmax(220px,400px) 1fr;gap:56px;align-items:start}
+@media(max-width:860px){.mad{grid-template-columns:1fr;gap:28px}}
+.mad .copy{display:flex;flex-direction:column;gap:20px;font-size:19px}
+
+/* films */
+.film{min-height:220px;background:var(--ink);color:var(--cream);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;position:relative;overflow:hidden}
+.film::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#3a2d21 0%,var(--ink) 70%)}
+.film>*{position:relative}
+.film .tag{border-color:var(--gold);color:var(--gold)}
+.film h3{font-size:26px}
+.film p{font-size:15px;color:var(--mute-d)}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{max-width:760px;margin:0 auto}
+.contact .lead{margin-left:auto;margin-right:auto}
+.contact .btns{justify-content:center}
+.contact .info{margin-top:32px;color:var(--mute-d);font-size:16px}
+footer{padding:32px 0;background:var(--ink);border-top:1px solid var(--line-d);color:var(--mute-d);font-size:14px;text-align:center}
+.close{font-family:var(--serif);font-size:24px;font-style:italic;color:var(--gold);max-width:700px;margin:48px auto 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Film Your Life</a>
+    <nav>
+      <a class="link" href="#dich-vu">Dịch vụ</a>
+      <a class="link" href="#quy-trinh">Quy trình</a>
+      <a class="link" href="#doi-ngu">Đội ngũ</a>
+      <a class="link" href="#goi">Các gói</a>
+      <a class="link" href="#phim-mau">Phim mẫu</a>
+      <a class="link" href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="hero dark">
+  <div class="wrap">
+    <p class="eyebrow">Ra mắt tháng 12/2026</p>
+    <h1>Cuộc đời bạn xứng đáng được dựng thành phim.</h1>
+    <div class="rule"></div>
+    <p class="sub mute">Chúng tôi biến câu chuyện cuộc đời và ký ức gia đình của bạn thành những thước phim ngắn điện ảnh, dài 3–5 phút, để con cháu còn được xem lại.</p>
+    <div class="btns">
+      <a class="btn gold" href="#lien-he">Đặt lịch tư vấn</a>
+      <a class="btn ghost" href="#goi">Xem các gói</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Lời mở đầu: Đoạn 1 -->
+<section class="story dark" style="padding-top:24px">
+  <div class="wrap">
+    <p class="eyebrow">Lời mở đầu</p>
+    <div class="prose">
+      <p>Có một nghịch lý rất lạ trong cuộc đời mỗi con người: chúng ta là nhân vật chính của câu chuyện đời mình, nhưng lại chẳng thể nhớ nổi những chương đầu tiên. Tiếng khóc chào đời đã vang lên ở nơi nào, lần đầu chập chững đôi chân nhỏ bé đã loạng choạng rồi ngã xuống thế nào, hay buổi sáng đầu tiên đến trường, đã từng níu lấy tay ai mà khóc đến không chịu buông… Tất cả đều là những thước phim đã được quay từ rất lâu, nhưng bản thân chúng ta chưa bao giờ có cơ hội xem lại. Những gì mình biết về quãng đời ấy đều phải nhặt nhạnh từ lời kể của người khác, cứ như thể đang nghe chuyện về một đứa trẻ xa lạ, chỉ có điều đứa trẻ ấy lại mang chính tên mình.</p>
+      <p class="accent">Trước khi biết tự lưu giữ những tháng ngày của đời mình, tôi đã từng sống trong ký ức của hai người. Hai người đã nhìn thấy tôi lớn lên, đã chứng kiến tôi từ khi còn là một sinh linh bé xíu chưa biết gọi tên thế giới. Vâng, đó là cha và mẹ.</p>
+      <p>Thì ra, phần đời đầu tiên của tôi không được cất giữ trong trí nhớ của chính tôi, mà trú ngụ đâu đó trong ánh nhìn của cha, trong đôi bàn tay đã sần chai của mẹ, trong những nếp nhăn nơi khóe mắt, trong một buổi chiều mưa cũ có ánh nắng nhạt xuyên qua tấm rèm cửa đã bạc màu. Có biết bao nhiêu ngày tháng đã đi qua, bao nhiêu chuyện đã xảy ra, bao nhiêu lần tôi cười, khóc, đau ốm, lớn lên… mà chẳng có lấy một ký ức nguyên vẹn nào để tự mình xác nhận. Tất cả chỉ còn là những mảnh ghép được người khác kể lại, hoặc những điều tôi phải tưởng tượng bằng một niềm tin rất đỗi tự nhiên rằng mình đã từng có một tuổi thơ như thế.</p>
+      <p>Và rồi, nếu một ngày cha mẹ cũng đến lúc phải khép lại hành trình của mình, lặng lẽ trở về với cõi đi trước, thì có lẽ đứa trẻ năm nào cũng sẽ theo họ mà biến mất. Đứa trẻ từng chân trần chạy trên bờ mương, quần áo lấm lem bùn đất, từng giật mình trước những tiếng sấm rền trên mái ngói, từng ngủ quên giữa một câu chuyện cổ tích chưa kịp nghe đến đoạn kết… Nó sẽ chẳng còn ai để nhớ hộ mình nữa. Những người từng chứng kiến nó ra đời, từng biết nó đã lớn lên như thế nào, cũng đã mang theo tất cả những chứng tích ấy về phía bên kia cuộc đời.</p>
+      <p>Hóa ra có một ngày, đứa trẻ ấy đã âm thầm thu xếp hành trang, lặng lẽ đi theo cha mẹ về phía hai nấm đất vừa vun. Nó bỏ lại tôi ở đây, giữa một thế gian vẫn cứ tiếp tục vận hành như chưa từng có cuộc chia ly nào xảy ra.</p>
+      <p>Và tôi, người còn ở lại, bỗng trở thành kẻ sống sót sau một cuộc mất mát rất kỳ lạ. Tôi vẫn mang hình hài của đứa trẻ ấy, vẫn đi lại, nói cười, vẫn tiếp tục những tháng ngày của một người trưởng thành. Nhưng những người duy nhất có thể kể cho tôi nghe về phần đời mà tôi không nhớ, nay đã chẳng còn.</p>
+      <p>Tôi phải tự mình làm chứng cho một quá khứ mà mình chưa từng được chứng kiến. Phải tự xác nhận rằng mình đã từng bé bỏng, từng được yêu thương, từng có một mái nhà, từng là một đứa trẻ trong mắt cha mẹ.</p>
+      <p class="accent">Bởi có lẽ, khi cha mẹ rời đi, không chỉ là chúng ta mất đi những người thân yêu nhất. Mà còn là lần đầu tiên trong đời, chúng ta mất đi cả những người duy nhất từng biết mình đã bắt đầu cuộc đời này như thế nào.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Đoạn 2 -->
+<section class="story light">
+  <div class="wrap">
+    <p class="eyebrow">Một trăm năm sau</p>
+    <div class="prose">
+      <p>Vào một ngày mùa đông của 100 năm sau, không ai trong chúng ta còn ở đây nữa. Mọi tiền tài của cải mà ta tích cóp đã thuộc về người khác. Câu chuyện năm đó cũng không còn ai nhớ nữa. Con cháu bạn cũng chỉ nhìn bạn qua bức ảnh. Những người từng thương nhau cũng chỉ còn trong ký ức.</p>
+      <p class="accent">Còn gì sót lại? Không gì cả…</p>
+      <p>Vậy nên, còn chờ gì nữa, hãy giữ lại những gì bạn còn nhớ được, cha mẹ, ông bà còn nhớ được, ngay hôm nay...</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Manifesto + câu chuyện chưa kể -->
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Manifesto</p>
+    <p class="quote">“Càng trưởng thành, chúng ta càng có nhiều câu chuyện, nhưng lại càng ít người để kể.”</p>
+    <p class="mute" style="margin-top:28px;max-width:720px">Những trải nghiệm không được kể ra không có nghĩa là chúng không còn giá trị. Ai cũng có một phần cuộc đời đáng được ghi lại.</p>
+    <h2 style="margin-top:88px">Câu chuyện không kể vẫn có giá trị</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Người từng thất bại trong kinh doanh</h3><p>Hiểu những điều mà sách giáo khoa không dạy.</p></div>
+      <div class="card"><h3>Người mẹ nuôi con suốt hai mươi năm</h3><p>Có những bài học mà các bà mẹ trẻ đang rất cần.</p></div>
+      <div class="card"><h3>Người đã sống qua nhiều biến động</h3><p>Mang trong mình cả một kho ký ức về gia đình, nghề nghiệp và thời đại.</p></div>
+    </div>
+    <p class="mute note">Chỉ tiếc rất nhiều câu chuyện như thế biến mất cùng năm tháng. Điều bình thường với người đã trải qua có thể là một khám phá quý giá với người chưa từng sống trong hoàn cảnh ấy.</p>
+  </div>
+</section>
+
+<!-- 6. Dịch vụ -->
+<section id="dich-vu">
+  <div class="wrap">
+    <p class="eyebrow">Film Your Life</p>
+    <h2>Chúng tôi kể chuyện cho cuộc đời bạn</h2>
+    <p class="lead">Gia đình mình kể chuyện mỗi dịp sum họp, nhưng lời kể truyền miệng theo thời gian dễ mai một hoặc tam sao thất bản. Một thước phim giữ nguyên giọng nói, ánh mắt và cách người xưa kể, để 30–50 năm sau con cháu vẫn hình dung rõ nét về cuộc đời của ông bà, cha mẹ.</p>
+    <div class="grid g3">
+      <div class="card"><p class="num">1</p><h3>Lắng nghe</h3><p>Phỏng vấn 1–2 giờ, gặp trực tiếp hoặc qua video call.</p></div>
+      <div class="card"><p class="num">2</p><h3>Kể</h3><p>Biên kịch viết kịch bản ngắn, súc tích, giàu cảm xúc.</p></div>
+      <div class="card"><p class="num">3</p><h3>Quay và dựng</h3><p>Ekip chuyên nghiệp quay, dựng, lồng nhạc, chỉnh màu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Dành cho ai -->
+<section class="paper">
+  <div class="wrap">
+    <p class="eyebrow">Dành cho ai</p>
+    <h2>Mỗi giai đoạn đời có một câu chuyện để giữ</h2>
+    <div class="grid g4">
+      <div class="card"><p class="num">25–40</p><h3>Người trẻ</h3><p>Ghi lại hành trình khởi nghiệp, tình yêu, cột mốc cá nhân như cưới hỏi, sinh con.</p></div>
+      <div class="card"><p class="num">40–50</p><h3>Trung niên</h3><p>Kể lại câu chuyện cuộc đời, kỷ niệm gia đình, hoặc làm quà tặng ý nghĩa.</p></div>
+      <div class="card"><p class="num">50+</p><h3>Người cao tuổi</h3><p>Để lại di sản qua phim ngắn cho con cháu.</p></div>
+      <div class="card hl"><p class="num">Họ</p><h3>Dòng họ, gia tộc</h3><p>Những câu chuyện đáng tự hào, thể hiện tinh tế, sâu sắc và có tính nghệ thuật.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Quy trình -->
+<section id="quy-trinh" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Quy trình</p>
+    <h2>Bốn bước từ câu chuyện đến thước phim</h2>
+    <div class="grid g4">
+      <div class="card"><p class="num">01</p><h3>Phỏng vấn</h3><p>1–2 giờ. Có thể xem mẫu để chọn tông hình ảnh bạn thích.</p></div>
+      <div class="card"><p class="num">02</p><h3>Kịch bản</h3><p>Viết từ chính lời kể của bạn, bạn duyệt trước khi quay.</p></div>
+      <div class="card"><p class="num">03</p><h3>Quay phim</h3><p>1–2 ngày tại nhà, nơi làm việc, quê hương.</p></div>
+      <div class="card"><p class="num">04</p><h3>Hậu kỳ</h3><p>1–2 tuần: dựng, nhạc, chỉnh màu, hiệu ứng.</p></div>
+    </div>
+    <p class="mute note">Muốn nhận phim trước Tết Nguyên Đán 2027 (mùng 1 là 6/2/2027), hãy đặt lịch sớm. Hạn nhận đơn: [điền ngày chốt].</p>
+  </div>
+</section>
+
+<!-- 9. Đội ngũ -->
+<section id="doi-ngu">
+  <div class="wrap">
+    <p class="eyebrow">Đội ngũ</p>
+    <h2>Những người đứng sau thước phim của bạn</h2>
+
+    <div class="person">
+      <img class="photo" src="img/jane.jpg" alt="Chân dung Jane Dương, Story Teller của Film Your Life" style="object-position:50% 12%">
+      <div>
+        <p class="role">Story Teller · Jane Dương</p>
+        <h3>Jane là người ngồi xuống nghe câu chuyện của bạn, rồi tìm ra chi tiết khiến nó khó quên.</h3>
+        <div class="bio">
+          <p>Giữa dòng đời hối hả, không nhiều người có thể gạt bỏ mọi ồn ào bên ngoài để dùng trái tim lắng nghe chân thành những mảnh chuyện nhỏ, tỉ mẩn chắt lọc và góp nhặt thành những bức tranh – câu chuyện hoàn chỉnh.</p>
+          <p>Với Jane, một cuộc đời không cần biến cố lớn mới đáng thành phim. Đó có thể là tách trà mẹ pha mỗi sáng, chiếc xe đạp cũ của ba, một câu nói buông nhẹ tênh giữa bữa cơm… Cô có khả năng biến những lát cắt đời thường ấy thành những chi tiết đắt giá nhất, để người xem chạm vào cảm xúc ngay từ những giây đầu tiên.</p>
+          <p>Gần hai thập kỷ kể chuyện cho khoảng 100 khách hàng và dự án, giờ cô dành sự tinh tế ấy cho điều quý giá hơn mọi thương hiệu: câu chuyện của gia đình bạn.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="person flip">
+      <img class="photo" src="img/derek.jpg" alt="Derek Dương, Founder và Executive Producer của MAD Productions">
+      <div>
+        <p class="role">Executive Producer · Derek Dương</p>
+        <h3>Derek là người ở đó đúng lúc, để khoảnh khắc đẹp nhất không trôi qua.</h3>
+        <div class="bio">
+          <p>Anh bắt đầu là một cameraman, được đào tạo tại Saigon International Film School, nói chuyện với máy quay nhiều hơn với con người, cũng như nhìn đời bằng lens đủ lâu để hiểu rằng điều đẹp nhất thường chỉ đến một lần. Derek yêu cái đẹp, say mê những ngôi nhà cổ và di sản văn hóa, nơi mỗi viên gạch, mỗi vệt nắng đều mang theo ký ức. Với anh, ống kính không chỉ ghi lại mà còn gìn giữ.</p>
+          <p>Là Founder và Executive Producer của MAD Productions, Derek đảm nhận vai trò Executive Producer cho MV “Tạnh mưa” của Thiều Bảo Trâm và gắn với các dự án như WINK 24/7, MAD x Wink Hotels. Trong Film Your Life, anh đưa sự tinh tế ấy vào căn nhà cũ, gương mặt và ánh mắt của người thân bạn, để mỗi thước phim đẹp như chính ký ức của họ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. MAD Productions -->
+<section class="paper">
+  <div class="wrap mad">
+    <div>
+      <p class="eyebrow">Đơn vị sản xuất · MAD Productions</p>
+      <h2>Phía sau mỗi thước phim là một ekip chuyên nghiệp và đầy tâm huyết, chăm chút từng câu chuyện</h2>
+    </div>
+    <div class="copy">
+      <p>Film Your Life là dịch vụ mới, nhưng người cầm máy thì không mới. Mỗi thước phim của chúng tôi được thực hiện bởi MAD Productions, creative and production house tại TP. Hồ Chí Minh do Derek Dương sáng lập và điều hành. Derek từng đảm nhận vai trò Executive Producer cho MV “Tạnh mưa” của Thiều Bảo Trâm và gắn với các dự án như WINK 24/7, MAD x Wink Hotels.</p>
+      <p>Khi bạn trao câu chuyện của mình cho chúng tôi, bạn có cả một ekip làm phim chuyên nghiệp đứng sau: người viết kịch bản, người cầm máy, người dựng, người chỉnh màu và âm thanh. Cùng một tay nghề ấy, giờ dành để kể lại ký ức gia đình bạn, từ căn nhà cũ đến ánh mắt của cha mẹ.</p>
+      <p class="mute" style="font-size:17px">Xem các sản phẩm của MAD Productions: <a href="https://vimeo.com/madvn" style="color:var(--amber)">vimeo.com/madvn</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Các gói + trọn gói -->
+<section id="goi">
+  <div class="wrap">
+    <p class="eyebrow">Ba gói dịch vụ</p>
+    <h2>Chọn mức đầu tư phù hợp với câu chuyện</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Cơ bản</h3>
+        
+        <ul><li>Kịch bản đơn giản</li><li>Quay 1 ngày</li><li>Hậu kỳ nhẹ</li><li>Không diễn viên</li></ul>
+      </div>
+      <div class="card hl">
+        <h3>Tiêu chuẩn</h3>
+        
+        <ul><li>Kịch bản chi tiết</li><li>Quay 1–2 ngày</li><li>Hậu kỳ chuyên nghiệp, nhạc bản quyền</li><li>Có thể có diễn viên phụ</li></ul>
+      </div>
+      <div class="card">
+        <h3>Cao cấp</h3>
+        
+        <ul><li>Kịch bản chuyên sâu</li><li>Quay 2 ngày, nhiều địa điểm</li><li>Hậu kỳ cinematic, flycam</li><li>Diễn viên chuyên nghiệp</li></ul>
+      </div>
+    </div>
+    <p class="mute note">Phim dài 3–5 phút. Đã gồm kịch bản và make-up; chưa gồm chi phí di chuyển tỉnh.</p>
+
+    <h2 style="margin-top:88px;font-size:clamp(30px,3.6vw,44px)">Bạn nhận được gì</h2>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card"><h3>Trong dịch vụ</h3><ul><li>Kịch bản cá nhân hóa</li><li>Quay phim chuyên nghiệp, máy chất lượng cao, flycam nếu cần</li><li>Make-up, trang phục cơ bản</li><li>Diễn viên, nếu bạn muốn tái hiện câu chuyện bằng diễn xuất</li></ul></div>
+      <div class="card hl"><h3>Bàn giao</h3><ul><li>File digital HD/4K</li><li>1 USB hoặc DVD thiết kế đẹp làm kỷ niệm</li></ul><p>Chưa bao gồm chi phí di chuyển khi quay ở tỉnh.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Phim mẫu -->
+<section id="phim-mau" class="paper">
+  <div class="wrap">
+    <p class="eyebrow">Phim mẫu</p>
+    <h2>Năm câu chuyện, năm cách kể</h2>
+    <p class="lead">Các phim mẫu đang được thực hiện. Bạn sẽ xem được tại đây khi hoàn thành.</p>
+    <div class="grid g5">
+      <div class="film"><span class="tag">Sắp ra mắt</span><h3>Chuyện của ba mẹ</h3><p>Con làm phim tặng cha mẹ.</p></div>
+      <div class="film"><span class="tag">Sắp ra mắt</span><h3>Hai lời kể</h3><p>Chuyện của hai vợ chồng.</p></div>
+      <div class="film"><span class="tag">Sắp ra mắt</span><h3>Gửi con cháu</h3><p>Cha mẹ tự kể lại cuộc đời.</p></div>
+      <div class="film"><span class="tag">Sắp ra mắt</span><h3>Ký sự dòng họ</h3><p>Ba thế hệ cùng một câu chuyện.</p></div>
+      <div class="film"><span class="tag">Sắp ra mắt</span><h3>Một năm của mình</h3><p>Phim cột mốc của người trẻ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Điểm khác biệt -->
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Điểm khác biệt</p>
+    <h2>Vì sao chọn Film Your Life</h2>
+    <div class="grid g3">
+      <div class="card"><p class="num">1</p><h3>Không “đụng hàng”</h3><p>Mỗi phim viết từ câu chuyện riêng của bạn, không dùng khung có sẵn.</p></div>
+      <div class="card"><p class="num">2</p><h3>Hình và tiếng chuyên nghiệp</h3><p>Hình ảnh, âm thanh điện ảnh, giàu cảm xúc.</p></div>
+      <div class="card"><p class="num">3</p><h3>Dễ cho người ngại máy quay</h3><p>Quy trình thân thiện, không cần quen trước ống kính.</p></div>
+    </div>
+    <p class="mute note">Phim ngắn làm bằng AI ngày càng nhiều. Điều chúng tôi giữ lại là cảm xúc con người, ekip thật và kịch bản của riêng bạn.</p>
+  </div>
+</section>
+
+<!-- 15. Liên hệ -->
+<section id="lien-he" class="dark contact" style="border-top:1px solid var(--line-d)">
+  <div class="wrap">
+    <p class="eyebrow">Bắt đầu từ một cuộc trò chuyện</p>
+    <h2>Hãy kể câu chuyện của bạn</h2>
+    <p class="lead mute">Đặt lịch tư vấn để chúng tôi nghe câu chuyện và gợi ý gói phù hợp.</p>
+    <p class="mute" style="margin-top:12px;font-size:17px">Ưu đãi đặt trước Tết: [điền nội dung ưu đãi]</p>
+    <div class="btns">
+      <a class="btn gold" href="https://zalo.me/0906755716">Zalo / Gọi: 0906 755 716</a>
+      <a class="btn gold" href="https://zalo.me/0906966881">Zalo / Gọi: 0906 966 881</a>
+      <a class="btn ghost" href="mailto:[EMAIL]">Gửi email</a>
+    </div>
+    <p class="info">Zalo / điện thoại: <a href="tel:0906755716">0906 755 716</a> – <a href="tel:0906966881">0906 966 881</a> · [Email] · [Địa chỉ nếu có]</p>
+    <p class="close">Chúng ta không thể giữ thời gian ở lại. Nhưng có thể giữ lại những điều thời gian đã dạy mình.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Film Your Life · Cuộc đời bạn xứng đáng được dựng thành phim.</div>
+</footer>
+
+</body>
+</html>
